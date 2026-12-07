@@ -1,73 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SMART EDUCATION HUB | SRI LANKA — learning resources, notes, past papers and education updates for G.C.E. O/L and A/L students.">
-<meta name="theme-color" content="#101d3a">
-<title>SMART EDUCATION HUB | SRI LANKA</title>
-<style>
-:root{--navy:#101d3a;--blue:#244b91;--green:#15966b;--gold:#c9a96e;--ink:#17233b;--muted:#64748b;--paper:#f5f7fb;--white:#fff;--line:#e5eaf2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
-a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{background:rgba(16,29,58,.97);color:white;position:sticky;top:0;z-index:20;box-shadow:0 8px 24px #0b173022}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.03em}.brand-logo{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fff}.brand small{display:block;font-size:10px;letter-spacing:.17em;color:#b8c7e3}.links{display:flex;gap:22px;align-items:center;font-size:14px;color:#e2e9f5}.links a:hover{color:#8ce0bd}.join{background:var(--green);color:white;padding:10px 16px;border-radius:10px;font-weight:700}
-.hero{background:radial-gradient(circle at 85% 15%,#2d5797 0,transparent 33%),linear-gradient(120deg,#101d3a,#172e58);color:white;padding:86px 0 78px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:48px}.eyebrow{color:#8ce0bd;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(38px,5.3vw,62px);line-height:1.08;letter-spacing:-.04em;margin:15px 0 20px}.hero h1 span{color:#8ce0bd}.hero p{max-width:610px;color:#d4deef;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:11px;font-weight:750}.btn-primary{background:var(--green);color:white}.btn-outline{border:1px solid #8294b6;color:white}.hero-card{background:#ffffff12;border:1px solid #ffffff25;border-radius:24px;padding:28px;backdrop-filter:blur(8px)}.hero-card .big{font-size:48px;font-weight:850;line-height:1;color:#8ce0bd}.hero-card p{font-size:14px;margin:8px 0 20px}.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini-stats div{background:#ffffff12;padding:13px;border-radius:12px}.mini-stats strong{display:block;font-size:20px}.mini-stats span{font-size:11px;color:#d4deef}
-section{padding:70px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 34px}.section-head .eyebrow{color:var(--green)}h2{font-size:clamp(28px,3.5vw,38px);line-height:1.2;margin:8px 0 12px;letter-spacing:-.03em}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 8px 25px #13264a08;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #13264a12}.icon{width:46px;height:46px;border-radius:14px;background:#eaf6f1;color:var(--green);display:grid;place-items:center;font-size:22px;margin-bottom:14px}.card h3{margin:0 0 7px;font-size:18px}.card p{color:var(--muted);font-size:14px;margin:0 0 14px}.text-link{font-size:13px;font-weight:800;color:var(--blue)}
-.resources{background:#fff}.toolbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 auto 25px}.toolbar input,.toolbar select{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;min-width:210px}.resource-card{padding:18px}.tag{display:inline-block;background:#eef3fb;color:#31558d;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800;margin-bottom:9px}.resource-card p{margin:0;color:var(--muted);font-size:13px}.empty{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
-.notice{background:#edf7f3;border:1px solid #d3eee2;border-radius:16px;padding:18px 20px;color:#255744;font-size:14px;margin-top:22px}
-.cta{background:linear-gradient(120deg,#101d3a,#244b91);color:white;text-align:center;padding:58px 24px;border-radius:24px}.cta p{color:#d4deef;max-width:620px;margin:10px auto 23px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.about-box{background:white;border:1px solid var(--line);border-radius:18px;padding:25px}.about-box p{color:var(--muted);margin-bottom:0}
-footer{background:#0c1730;color:#d6deec;padding:34px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-row small{color:#9eacc4}
-@media(max-width:800px){.links a:not(.join){display:none}.hero{padding:62px 0}.hero-grid,.about-grid{grid-template-columns:1fr}.hero-card{max-width:460px}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.nav{min-height:68px}.brand{font-size:13px}.hero h1{font-size:42px}.hero p{font-size:15px}section{padding:54px 0}.toolbar input,.toolbar select{width:100%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061a22">
+  <title>SMART EDUCATION HUB | Sri Lanka</title>
+  <style>
+    :root{--bg:#061820;--panel:#0b2630;--panel2:#0e303b;--line:#24515c;--green:#12b76a;--text:#f3f8fa;--muted:#a8c0c7;--gold:#f4c84a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:5;background:#071d25ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+    .brand img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#fff}
+    .brand small{display:block;color:#47c8ef;font-size:11px;letter-spacing:3px;margin-top:3px}
+    .join{background:var(--green);padding:11px 18px;border-radius:12px;font-weight:800}
+    nav,.filters{display:flex;gap:9px;overflow-x:auto;padding:0 0 13px}
+    .pill{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:10px 17px;color:var(--muted);background:transparent;cursor:pointer;font-weight:700}
+    .pill.active,.pill:hover{background:var(--green);border-color:var(--green);color:#fff}
+    .hero{padding:35px 0 20px}.eyebrow{color:#45d59a;font-weight:800;letter-spacing:2px;font-size:12px}
+    h1{font-size:clamp(28px,5vw,43px);margin:10px 0}.hero p{color:var(--muted);max-width:700px;line-height:1.7}
+    .search{width:100%;padding:15px 17px;border-radius:13px;border:1px solid var(--line);background:#0a242d;color:white;font-size:15px;outline:none;margin:15px 0 20px}
+    .filters{padding-bottom:20px}.section-title{font-size:18px;margin:12px 0 15px}
+    .group{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:20px;margin:14px 0;overflow:hidden}
+    .group summary{list-style:none;cursor:pointer;padding:20px;display:flex;align-items:center;gap:13px;font-size:19px;font-weight:800}
+    .group summary::-webkit-details-marker{display:none}.doc-icon{width:42px;height:42px;border-radius:13px;background:#104638;display:grid;place-items:center;font-size:20px}
+    .count{margin-left:auto;background:var(--green);color:white;border-radius:20px;padding:5px 11px;font-size:13px}
+    .items{padding:0 20px 8px}.resource{border-top:1px solid #1b414b;padding:14px 3px;display:flex;align-items:center;gap:12px}
+    .file-icon{width:38px;height:38px;border:1px solid #16865a;border-radius:11px;display:grid;place-items:center}
+    .meta{min-width:0;flex:1}.meta strong{display:block;font-size:15px}.meta small{color:var(--muted);display:block;margin-top:5px}
+    .tag{display:inline-block;color:var(--gold);border:1px solid #8b7028;border-radius:6px;padding:2px 6px;font-size:10px;margin-left:6px}
+    .open{background:var(--green);padding:10px 17px;border-radius:24px;font-weight:800;white-space:nowrap}
+    .open:hover{filter:brightness(1.1)}.empty{display:none;color:var(--muted);padding:25px;text-align:center}
+    footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;color:var(--muted);text-align:center;font-size:13px}
+    @media(max-width:600px){.wrap{padding:0 13px}.group summary{font-size:16px;padding:15px}.items{padding:0 13px 6px}.resource{gap:8px}.open{padding:9px 12px;font-size:13px}.brand{font-size:15px}}
+  </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#home"><img class="brand-logo" src="smart-education-hub-logo.png" alt="SMART EDUCATION HUB Sri Lanka logo"></a>
-  <nav class="links"><a href="#streams">Study Streams</a><a href="#resources">Resources</a><a href="#about">About</a><a class="join" href="#join">Join Channel ↗</a></nav>
-</div></header>
-<main>
-<section class="hero" id="home"><div class="wrap hero-grid">
-  <div><div class="eyebrow">Learn • Grow • Achieve</div><h1>Your learning journey,<br><span>made smarter.</span></h1>
-  <p>A learning community for Sri Lankan students. Explore study materials, past papers, educational updates and useful guidance for G.C.E. O/L and A/L.</p>
-  <div class="actions"><a class="btn btn-primary" href="#resources">Explore Resources →</a><a class="btn btn-outline" href="#join">Join Our Community</a></div></div>
-  <aside class="hero-card"><div class="big">18,000+</div><p>Students connected through our learning community.</p><div class="mini-stats"><div><strong>15+</strong><span>Groups & Channels</span></div><div><strong>3</strong><span>Languages planned</span></div></div></aside>
-</div></section>
+<header>
+  <div class="wrap">
+    <div class="head">
+      <a class="brand" href="#">
+        <img src="smart-education-hub-logo.png" alt="SMART EDUCATION HUB logo"
+             onerror="this.style.display='none'">
+        <span>SMART EDUCATION HUB<small>SRI LANKA</small></span>
+      </a>
+      <a class="join" href="https://whatsapp.com/channel/0029Vb8fQgFLikg3ctFGBU24" target="_blank" rel="noopener">Join Channel ↗</a>
+    </div>
+    <nav>
+      <a class="pill active" href="#home">Home</a>
+      <a class="pill" href="#library">PDF Library</a>
+      <a class="pill" href="#about">About</a>
+    </nav>
+  </div>
+</header>
 
-<section id="streams"><div class="wrap"><div class="section-head"><div class="eyebrow">Choose your path</div><h2>Explore Study Streams</h2><p>Find learning resources organised around your examination and study stream.</p></div>
-<div class="grid">
-  <article class="card"><div class="icon">🎓</div><h3>G.C.E. O/L</h3><p>Notes, past papers, model papers and examination guidance.</p><a class="text-link" href="#resources">Explore resources →</a></article>
-  <article class="card"><div class="icon">🧬</div><h3>A/L Bio Science</h3><p>Biology, Chemistry and Physics learning materials.</p><a class="text-link" href="#resources">Explore resources →</a></article>
-  <article class="card"><div class="icon">⚛️</div><h3>A/L Physical Science</h3><p>Physics, Chemistry and Combined Mathematics resources.</p><a class="text-link" href="#resources">Explore resources →</a></article>
-  <article class="card"><div class="icon">🛠️</div><h3>A/L Technology</h3><p>Engineering Technology, Science for Technology, BST and ICT.</p><a class="text-link" href="#resources">Explore resources →</a></article>
-  <article class="card"><div class="icon">📊</div><h3>A/L Commerce</h3><p>Commerce stream study support and examination materials.</p><a class="text-link" href="#resources">Explore resources →</a></article>
-  <article class="card"><div class="icon">📖</div><h3>A/L Arts</h3><p>Arts stream resources and useful education updates.</p><a class="text-link" href="#resources">Explore resources →</a></article>
-</div></div></section>
+<main class="wrap" id="home">
+  <section class="hero">
+    <div class="eyebrow">LEARN • GROW • SUCCEED</div>
+    <h1>Study Resources Library</h1>
+    <p>Find notes, past papers, model papers and marking schemes for your studies. Select a resource and press Open to view it in Google Drive.</p>
+    <input id="search" class="search" type="search" placeholder="🔎 Search resources..." aria-label="Search resources">
+  </section>
 
-<section class="resources" id="resources"><div class="wrap"><div class="section-head"><div class="eyebrow">Learning library</div><h2>Study Resources</h2><p>Search and browse the resource categories. Verified PDF links can be added before launch.</p></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search resources…" aria-label="Search resources"><select id="category" aria-label="Filter by category"><option value="all">All categories</option><option>Short Notes</option><option>Past Papers</option><option>Model Papers</option><option>Marking Schemes</option><option>Term Test Papers</option><option>Study Guides</option></select></div>
-<div class="grid" id="resourceGrid">
-  <article class="card resource-card" data-category="Short Notes"><span class="tag">Short Notes</span><h3>Subject Notes</h3><p>Concise revision notes organised by subject and grade.</p></article>
-  <article class="card resource-card" data-category="Past Papers"><span class="tag">Past Papers</span><h3>Past Examination Papers</h3><p>Past papers to support structured examination practice.</p></article>
-  <article class="card resource-card" data-category="Model Papers"><span class="tag">Model Papers</span><h3>Model Papers</h3><p>Practice papers for revision and self-assessment.</p></article>
-  <article class="card resource-card" data-category="Marking Schemes"><span class="tag">Marking Schemes</span><h3>Marking Schemes</h3><p>Answer guidance for checking completed practice.</p></article>
-  <article class="card resource-card" data-category="Term Test Papers"><span class="tag">Term Test Papers</span><h3>Term Test Papers</h3><p>School-level assessment papers by subject and term.</p></article>
-  <article class="card resource-card" data-category="Study Guides"><span class="tag">Study Guides</span><h3>Study Guides</h3><p>Helpful guides, study tips and examination preparation.</p></article>
-</div>
-<div class="notice"><strong>Resource library setup:</strong> This starter version shows the resource categories. Actual PDF download buttons will be activated when the approved files and their sharing links are added.</div>
-</div></section>
+  <section id="library">
+    <div class="filters" id="filters">
+      <button class="pill active" data-filter="All">All Resources</button>
+      <button class="pill" data-filter="O/L">G.C.E. O/L</button>
+      <button class="pill" data-filter="A/L">G.C.E. A/L</button>
+      <button class="pill" data-filter="Notes">Notes</button>
+      <button class="pill" data-filter="Papers">Past Papers</button>
+      <button class="pill" data-filter="Marking Schemes">Marking Schemes</button>
+    </div>
+    <h2 class="section-title">Available Resources</h2>
+    <div id="resource-list"></div>
+    <div id="empty" class="empty">No matching resources found.</div>
+  </section>
 
-<section id="about"><div class="wrap about-grid"><div><div class="eyebrow">Who we are</div><h2>Learning together. Moving forward.</h2><p>SMART EDUCATION HUB | SRI LANKA aims to make useful educational resources and guidance easier for students to discover.</p></div>
-<div class="about-box"><h3>Our focus</h3><p>Accessible learning materials, reliable education updates and a supportive student community. Our platform will grow with contributions and verified resources.</p><p><strong>Founder:</strong> MJ AHAMED JEZNI</p></div></div></section>
-
-<section id="join"><div class="wrap"><div class="cta"><div class="eyebrow">Be part of the community</div><h2>Make your next study step count.</h2><p>Join SMART EDUCATION HUB | SRI LANKA for learning resources and educational updates.</p><a class="btn btn-primary" href="https://whatsapp.com/channel/0029Vb8fQgFLikg3ctFGBU24" target="_blank" rel="noopener">Join WhatsApp Channel ↗</a></div></div></section>
+  <section id="about">
+    <h2 class="section-title">About SMART EDUCATION HUB</h2>
+    <p style="color:var(--muted);line-height:1.7">A learning resource hub for students and educators across Sri Lanka.</p>
+  </section>
 </main>
-<footer><div class="wrap footer-row"><div><strong>SMART EDUCATION HUB | SRI LANKA</strong><br><small>Learn • Grow • Achieve</small></div><small>© <span id="year"></span> SMART EDUCATION HUB. All rights reserved.</small></div></footer>
+
+<footer><div class="wrap">© <span id="year"></span> SMART EDUCATION HUB | SRI LANKA</div></footer>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const search=document.getElementById('search'), category=document.getElementById('category');
-function filterCards(){const q=search.value.toLowerCase(), c=category.value;let shown=0;document.querySelectorAll('.resource-card').forEach(card=>{const ok=(c==='all'||card.dataset.category===c)&&card.innerText.toLowerCase().includes(q);card.style.display=ok?'block':'none';if(ok)shown++;});let empty=document.getElementById('emptyState');if(!shown&&!empty){empty=document.createElement('div');empty.id='emptyState';empty.className='empty';empty.textContent='No matching resource categories found.';document.getElementById('resourceGrid').appendChild(empty);}else if(shown&&empty)empty.remove();}
-search.addEventListener('input',filterCards);category.addEventListener('change',filterCards);
+/*
+  ADD YOUR GOOGLE DRIVE PDF LINKS BELOW.
+  1. Upload a PDF to Google Drive.
+  2. Share it with the intended audience (Viewer access).
+  3. Copy its link and paste it into the "url" field.
+  Example URL: https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+*/
+const resources = [
+  {
+    group: "G.C.E. O/L • Sample Resources",
+    level: "O/L",
+    type: "Notes",
+    files: [
+      { title: "Sample O/L Study Note", language: "English", url: "https://drive.google.com/drive/my-drive" },
+      { title: "Sample O/L Past Paper", language: "Tamil", url: "https://drive.google.com/drive/my-drive", type: "Papers" }
+    ]
+  },
+  {
+    group: "G.C.E. A/L • Biology",
+    level: "A/L",
+    type: "Notes",
+    files: [
+      { title: "Sample Biology Note", language: "English", url: "https://drive.google.com/drive/my-drive" },
+      { title: "Sample Biology Marking Scheme", language: "English", url: "https://drive.google.com/drive/my-drive", type: "Marking Schemes" }
+    ]
+  },
+  {
+    group: "G.C.E. A/L • Engineering Technology",
+    level: "A/L",
+    type: "Papers",
+    files: [
+      { title: "Sample Engineering Technology Paper", language: "Tamil", url: "https://drive.google.com/drive/my-drive", type: "Papers" }
+    ]
+  }
+];
+
+const list = document.getElementById("resource-list");
+const empty = document.getElementById("empty");
+const search = document.getElementById("search");
+let activeFilter = "All";
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  list.innerHTML = "";
+  let shown = 0;
+
+  resources.forEach(group => {
+    const matchingFiles = group.files.filter(file => {
+      const type = file.type || group.type;
+      const matchesFilter = activeFilter === "All" ||
+        group.level === activeFilter || type === activeFilter;
+      const matchesSearch = (group.group + " " + file.title + " " + file.language + " " + type)
+        .toLowerCase().includes(query);
+      return matchesFilter && matchesSearch;
+    });
+    if (!matchingFiles.length) return;
+    shown += matchingFiles.length;
+
+    const details = document.createElement("details");
+    details.className = "group";
+    details.open = true;
+    const summary = document.createElement("summary");
+    summary.innerHTML = `<span class="doc-icon">📄</span><span>${group.group}</span><span class="count">${matchingFiles.length}</span>`;
+    details.appendChild(summary);
+
+    const items = document.createElement("div");
+    items.className = "items";
+    matchingFiles.forEach(file => {
+      const row = document.createElement("div");
+      row.className = "resource";
+      const safeUrl = file.url || "#";
+      row.innerHTML = `<span class="file-icon">📄</span>
+        <span class="meta"><strong>${file.title}<span class="tag">${file.language || "PDF"}</span></strong>
+        <small>${file.type || group.type}</small></span>
+        <a class="open" href="${safeUrl}" target="_blank" rel="noopener">Open ↗</a>`;
+      items.appendChild(row);
+    });
+    details.appendChild(items);
+    list.appendChild(details);
+  });
+
+  empty.style.display = shown ? "none" : "block";
+}
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest("button[data-filter]");
+  if (!button) return;
+  activeFilter = button.dataset.filter;
+  document.querySelectorAll("#filters .pill").forEach(p => p.classList.toggle("active", p === button));
+  render();
+});
+search.addEventListener("input", render);
+document.getElementById("year").textContent = new Date().getFullYear();
+render();
 </script>
-</body></html>
+</body>
+</html>
