@@ -9,7 +9,111 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;500;700;800&family=Noto+Sans+Sinhala:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
+/* SMART EDUCATION HUB PREMIUM FOOTER */
+
+.seh-footer {
+  background: #071629;
+  color: #e8f0fa;
+  padding: 60px 0 20px;
+  margin-top: 50px;
+  border-top: 3px solid #16a085;
+}
+
+.seh-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 35px;
+}
+
+.seh-footer h2 {
+  color: #ffffff;
+  font-size: 21px;
+  margin: 15px 0 4px;
+}
+
+.seh-footer h3 {
+  color: #35d0a0;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.seh-footer p,
+.seh-footer li {
+  color: #b9c9dc;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.seh-footer ul {
+  padding-left: 18px;
+}
+
+.seh-footer a {
+  color: #55d6ae;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.seh-footer a:hover {
+  color: #ffffff;
+}
+
+.seh-footer-logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.seh-country {
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.seh-footer-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 18px;
+  background: #087f5b;
+  color: #ffffff !important;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.seh-founder-message {
+  margin-top: 45px;
+  padding: 25px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.seh-footer-bottom {
+  margin-top: 35px;
+  padding-top: 20px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.seh-footer-bottom p {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+  .seh-footer {
+    padding-top: 40px;
+  }
+
+  .seh-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .seh-founder-message {
+    padding: 18px;
+  }
+}<style>
 
   /* Layout concept: the page descends like a dive. A sticky gauge reads out depth in metres as you scroll;
      the hero shows the real ocean zones as a column of bands. English and Tamil share one layout. */
@@ -610,10 +714,111 @@ footer{border-top:1px solid rgba(103,158,224,.24)!important;background:rgba(3,11
       <div class="cdgrid" id="cdgrid"></div>
     </div></section>
   </main>
-<footer>
-  <div class="wrap row">
-    <span data-i="foot">SMART EDUCATION HUB · A/L Science learners</span>
-    <span class="mono" id="foot-depth">Sunlight zone · 0 m</span>
+<footer class="seh-footer">
+  <div class="wrap">
+
+    <div class="seh-footer-grid">
+
+      <!-- BRAND -->
+      <div class="seh-footer-brand">
+        <img src="assets/smart-education-hub-logo.png"
+             alt="SMART EDUCATION HUB Logo"
+             class="seh-footer-logo">
+
+        <h2>SMART EDUCATION HUB</h2>
+        <p class="seh-country">SRI LANKA</p>
+
+        <p>
+          Knowledge for Everyone. Education Without Limits.
+        </p>
+
+        <a href="https://whatsapp.com/channel/0029Vb8fQgFLikg3ctFGBU24"
+           target="_blank" class="seh-footer-btn">
+          Join Our WhatsApp Channel →
+        </a>
+      </div>
+
+      <!-- ABOUT -->
+      <div>
+        <h3>About Us</h3>
+        <p>
+          SMART EDUCATION HUB is an independent educational
+          initiative established in 2026 by MJ AHAMED JEZNI.
+          Our goal is to make quality educational resources
+          accessible to students across Sri Lanka.
+        </p>
+      </div>
+
+      <!-- VISION & MISSION -->
+      <div>
+        <h3>Our Vision & Mission</h3>
+        <p><strong>Vision</strong></p>
+        <p>
+          To empower a knowledgeable generation through
+          accessible quality education.
+        </p>
+
+        <p><strong>Mission</strong></p>
+        <p>
+          To share educational resources, support independent
+          learning and provide learning opportunities for every student.
+        </p>
+      </div>
+
+      <!-- SERVICES -->
+      <div>
+        <h3>Our Services</h3>
+        <ul>
+          <li>G.C.E. O/L Resources</li>
+          <li>G.C.E. A/L Resources</li>
+          <li>Biology & Physical Science</li>
+          <li>Technology Stream</li>
+          <li>Commerce & Arts</li>
+          <li>Past Papers & Model Papers</li>
+          <li>Study Notes & General Knowledge</li>
+          <li>Educational News & Updates</li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+        <h3>Contact Us</h3>
+        <p><strong>Founder:</strong><br>MJ AHAMED JEZNI</p>
+        <p><strong>Designation:</strong><br>Founder & Chief Administrator</p>
+
+        <p>
+          Email:
+          <a href="mailto:smarteduhub21@gmail.com">
+            smarteduhub21@gmail.com
+          </a>
+        </p>
+
+        <p>
+          Contact:
+          <a href="tel:0757507640">075 750 7640</a>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="seh-founder-message">
+      <h3>A Message from the Founder</h3>
+      <p>
+        "Education should never be limited by financial circumstances.
+        Every student deserves an opportunity to learn, grow and achieve.
+        This platform is built on the belief that sharing knowledge
+        can create a better future."
+      </p>
+    </div>
+
+    <div class="seh-footer-bottom">
+      <p>
+        © 2026 SMART EDUCATION HUB | SRI LANKA.
+        All Rights Reserved.
+      </p>
+      <p>An Independent Educational Initiative.</p>
+    </div>
+
   </div>
 </footer>
 <script>
