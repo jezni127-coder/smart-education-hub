@@ -1,0 +1,15 @@
+
+:root{color-scheme:dark!important;--bg:#061126!important;--fg:#f4f8ff!important;--muted:#a9bad3!important;--line:rgba(116,160,220,.24)!important;--accent:#16a6ff!important;--accent-fg:#031326!important;--head:rgba(5,16,35,.94)!important;--seh-navy:#061126;--seh-blue:#0878e8;--seh-cyan:#18c7e8;--seh-green:#20c879;--seh-gold:#ffc94a}
+html{background:#061126!important}body{background:radial-gradient(ellipse at 12% -10%,rgba(8,120,232,.18),transparent 38%),radial-gradient(ellipse at 92% 5%,rgba(32,200,121,.10),transparent 30%),var(--bg)!important;color:var(--fg)!important}
+header{background:rgba(5,16,35,.94)!important;border-bottom:1px solid rgba(40,151,255,.32)!important;box-shadow:0 10px 30px rgba(0,0,0,.22)!important;backdrop-filter:blur(16px)!important}
+.brand{display:inline-flex!important;align-items:center!important;gap:11px!important;font-weight:800!important;letter-spacing:-.035em!important;color:#f7fbff!important}
+.brand .logo{display:none!important}.brand img.seh-brand-logo{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#030b18;box-shadow:0 0 0 2px rgba(24,199,232,.45),0 5px 20px rgba(0,0,0,.35);flex:0 0 auto}
+.subnav a,.subnav button{border-color:rgba(104,157,220,.25)!important}.subnav a[aria-current],.subnav a.active,.subnav a:hover{background:linear-gradient(135deg,#0878e8,#13a7c9)!important;color:#fff!important;border-color:transparent!important}
+.btn,.btn.small{background:linear-gradient(135deg,#0878e8,#16b9d0)!important;color:#fff!important;border:1px solid rgba(123,207,255,.38)!important;box-shadow:0 7px 20px rgba(8,120,232,.20)!important}.btn:hover{filter:brightness(1.1)!important;transform:translateY(-1px)}
+.card,.panel,.group,.sblock,.resource,.tile,.box,.notice,.hero-card{border-color:rgba(103,158,224,.23)!important;box-shadow:0 12px 34px rgba(0,0,0,.16)!important}
+input,select,textarea{background:#0b1b34!important;color:#f4f8ff!important;border-color:rgba(103,158,224,.35)!important}
+footer{border-top:1px solid rgba(103,158,224,.24)!important;background:rgba(3,11,25,.55)!important}
+:focus-visible{outline-color:#18c7e8!important}
+@media(max-width:600px){.brand img.seh-brand-logo{width:39px;height:39px}.brand{font-size:1rem!important}}
+
+@media (min-width:900px){.subnav{flex-wrap:wrap;overflow-x:visible;row-gap:8px}}

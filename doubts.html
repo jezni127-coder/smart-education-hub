@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("seh-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark"}r.setAttribute("data-theme",t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="assets/css/d655539432.css">
+<title>Ask a doubt | SMART EDUCATION HUB</title>
+<meta name="description" content="Ask your A/L Science doubts. Search answered doubts or send your question to the teacher on WhatsApp.">
+<meta name="theme-color" content="#0b7a85">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ask a doubt | SMART EDUCATION HUB">
+<meta property="og:description" content="Ask your A/L Science doubts. Search answered doubts or send your question to the teacher on WhatsApp.">
+<meta property="og:image" content="https://smart-education-hub-vert.vercel.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://smart-education-hub-vert.vercel.app/doubts.html">
+<meta property="og:url" content="https://smart-education-hub-vert.vercel.app/doubts.html">
+<meta property="og:site_name" content="SMART EDUCATION HUB">
+<meta property="og:locale" content="en_LK">
+<meta name="twitter:image" content="https://smart-education-hub-vert.vercel.app/assets/img/og-image.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;500;700;800&family=Noto+Sans+Sinhala:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/a61893e040.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/da75ea42ed.css">
+<style id="doubts-css">body[data-page="doubts"] { --accent: #7c3aed; --accent-fg: #fff; } #dres h2 { margin: 26px 0 10px; font-family: var(--font-display); }</style>
+
+<link rel="stylesheet" href="assets/css/1151d15e6a.css">
+<link rel="stylesheet" href="assets/css/site-extra.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<script src="assets/js/subjects.js"></script>
+</head>
+<body class="sub" data-page="doubts">
+
+<div class="bg3d" aria-hidden="true"><div class="tilt"><div class="stage">
+<div class="layer" style="--z:-160px;--o:.35"><i class="ring"></i></div>
+<div class="layer" style="--z:-110px;--o:.5"><i class="ring"></i></div>
+<div class="layer" style="--z:-60px;--o:.75"><i class="ring"></i></div>
+<div class="layer" style="--z:0;--o:1"><i class="ring"></i></div>
+<div class="layer" style="--z:30px;--o:.45"><i class="core"></i></div>
+<div class="layer" style="--z:60px;--o:.7"><i class="core"></i></div>
+<div class="layer" style="--z:90px;--o:1"><i class="core"></i></div>
+</div></div></div>
+
+<div class="sov" id="sov" hidden>
+  <div class="sbar"><svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search resources… (paper, mcq, notes, tamil)" autocomplete="off" enterkeyhint="search" aria-label="Search resources"><button type="button" id="sclose" aria-label="Close search">✕</button></div>
+  <div class="sres" id="results"></div>
+</div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img class="seh-brand-logo" src="assets/smart-education-hub-logo.png" alt="SMART EDUCATION HUB logo"><span>SMART EDUCATION HUB</span></a>
+    <div class="gauge" aria-hidden="true"><span class="zone" id="zone">Sunlight zone</span><b id="depth">0 m</b></div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Medium">
+        <button type="button" id="med-all" aria-pressed="true" title="All mediums">All</button>
+        <button type="button" id="med-en" aria-pressed="false" title="English medium">EN</button>
+        <button type="button" id="med-ta" aria-pressed="false" title="Tamil medium">தமிழ்</button>
+        <button type="button" id="med-si" aria-pressed="false" title="Sinhala medium">සිංහල</button>
+      </div>
+      <a class="btn small" data-join href="https://whatsapp.com/channel/0029Vb8fQgFLikg3ctFGBU24" target="_blank" rel="noopener" data-i="joinShort">Join channel</a>
+    </div>
+  </div>
+<nav class="wrap subnav" aria-label="Subjects"><button type="button" class="sbtn" id="sopen" aria-label="Search resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><a href="index.html" data-p="home" data-i="home">Home</a><a href="biological.html" data-p="sbio" data-i="stBio">Biological Science</a><a href="physical.html" data-p="sphy" data-i="stPhy">Physical Science</a><a href="technology.html" data-p="tech" data-i="sTech">Technology</a><a href="commerce.html" data-p="comm" data-i="sComm">Commerce</a><a href="arts.html" data-p="arts" data-i="sArts">Arts</a><a href="ict.html" data-p="ict" data-i="s5">ICT</a><a href="general.html" data-p="gen" data-i="gen">General</a><a href="ads.html" data-p="ads">📢 Ads</a><a href="doubts.html" data-p="doubts">❓ Doubts</a></nav>
+</header>
+<main id="top">
+  <div class="wrap phero">
+    <span class="pico" aria-hidden="true">❓</span>
+    <a class="back" href="index.html">← Home</a>
+    <p class="eyebrow">DOUBTS</p>
+    <h1>Ask a doubt</h1>
+    <p class="lede">Type your question. We search our notes and answered doubts first. Not found? Send it to the teacher on WhatsApp.</p>
+  </div>
+  <section class="block"><div class="wrap">
+    <div class="ad" style="--cc:#7c3aed">
+      <div class="top"><span class="tag">Your doubt</span></div>
+      <label for="dsub" style="font-weight:700">Subject</label>
+      <select id="dsub" style="width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 12px"></select>
+      <label for="dq" style="font-weight:700">Your question</label>
+      <textarea id="dq" rows="4" placeholder="e.g. What is osmosis? / Redox past paper MCQs / ஆஸ்மோசிச் என்றால் என்ன?" style="width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 12px;resize:vertical"></textarea>
+      <div class="foot"><button type="button" class="btn" id="dfind">🔍 Find answer</button><a class="wa" id="dwa" href="#" target="_blank" rel="noopener">📲 Send to teacher on WhatsApp</a></div>
+    </div>
+    <div id="dres"></div>
+    <h2 style="margin:34px 0 4px">💬 Answered doubts</h2>
+    <div class="filters" id="dfil"></div>
+    <div class="adlist" id="dlist"></div>
+    <div class="adstate" id="dstate"></div>
+    <button type="button" class="btn ghost" id="dmore" hidden>Load more</button>
+  </div></section>
+  <div class="lightbox" id="lb" hidden><button type="button" id="lbx" aria-label="Close">✕</button><img id="lbimg" alt=""></div>
+  <section class="block"><div class="wrap"><div class="final">
+        <h2 data-i="finalH">Start revising today.</h2>
+        <p data-i="finalP">Follow SMART EDUCATION HUB for free notes, papers and updates.</p>
+        <a class="btn" data-join href="https://whatsapp.com/channel/0029Vb8fQgFLikg3ctFGBU24" target="_blank" rel="noopener" data-i="joinWa">Join on WhatsApp</a>
+      </div></div></section>
+</main>
+<footer class="sf"><div class="wrap"><div class="sf-links"><a class="sf-logo" href="index.html"><img src="assets/smart-education-hub-logo.png" alt="SMART EDUCATION HUB logo" width="34" height="34"></a><a href="index.html">Home</a><a href="doubts.html">Ask a doubt</a><a href="ads.html">Notice board</a><a href="https://whatsapp.com/channel/0029Vb8fQgFLikg3ctFGBU24" target="_blank" rel="noopener">WhatsApp channel</a><a href="mailto:smarteduhub21@gmail.com">smarteduhub21@gmail.com</a></div>
+<nav class="sf-legal" aria-label="Legal and info"><a href="about.html">About us</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of use</a><a href="saved.html">Saved</a></nav>
+<div class="sf-bottom"><p>© 2026 SMART EDUCATION HUB | SRI LANKA. All Rights Reserved.</p><p>Resources are shared from Google Drive links for educational use. Owners can request removal at <a href="mailto:smarteduhub21@gmail.com">smarteduhub21@gmail.com</a>.</p></div></div></footer>
+<script src="assets/js/core.js"></script>
+<script id="bg3d-js">
+(function () {
+  var t = document.querySelector(".bg3d .tilt"); if (!t) return; var busy = false;
+  function set(k, v) { t.style.setProperty(k, v); }
+  window.addEventListener("pointermove", function (e) { set("--px", ((e.clientX / innerWidth - 0.5) * 36) + "deg"); set("--py", (-(e.clientY / innerHeight - 0.5) * 36) + "deg"); }, { passive: true });
+  window.addEventListener("scroll", function () { if (busy) return; busy = true; requestAnimationFrame(function () { busy = false; var m = document.documentElement.scrollHeight - innerHeight || 1; set("--sy", ((scrollY / m) * 50 - 25) + "deg"); }); }, { passive: true });
+})();
+</script>
+<button type="button" class="totop" id="totop" aria-label="Back to top"><img class="totop-img" src="assets/smart-education-hub-logo.png" alt="" width="46" height="46"><span class="totop-arrow" aria-hidden="true">↑</span></button>
+<script src="assets/js/fx.js"></script>
+<script type="application/json" id="doubts-seed">[]</script>
+<script id="doubts-js">
+(function () {
+  var WA = "94766917337", PAGE_SIZE = 6;
+  var SUB = [["any", "Any subject"], ["bio", "Biology"], ["chem", "Chemistry"], ["phy", "Physics"], ["maths", "Combined Maths"], ["ict", "ICT"]].concat((window.SEH_SUBJECTS || []).filter(function (s) { return s.id !== "ict"; }).map(function (s) { return [s.id, s.name]; })).concat([["other", "Other"]]), SL = {};
+  SUB.forEach(function (x) { SL[x[0]] = x[1]; });
+  var sel = document.getElementById("dsub"), qEl = document.getElementById("dq"), res = document.getElementById("dres"), dl = document.getElementById("dlist"), st = document.getElementById("dstate"), more = document.getElementById("dmore"), fil = document.getElementById("dfil"), wa = document.getElementById("dwa");
+  SUB.forEach(function (x) { var o = document.createElement("option"); o.value = x[0]; o.textContent = x[1]; sel.appendChild(o); });
+  function mk2(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  var SYN = [["paper", "papers", "ppr", "pprs", "past", "pastpaper", "exam"], ["mcq", "mcqs", "objective"], ["essay", "essays", "seq", "structured"], ["note", "notes", "tute", "tutes", "summary", "short"], ["book", "books", "resource", "reference"], ["answer", "answers", "marking", "scheme", "schemes"], ["practical", "practicals", "lab"], ["unit", "units", "chapter", "lesson"], ["revision", "review", "reviews", "recap"], ["model", "models", "final"]], M = {};
+  SYN.forEach(function (g, i) { g.forEach(function (w) { M[w] = i; }); });
+  var STOP = {}; "the is are was what how why when and for with this that from give tell about please can you explain me of in to a an on do does it its my i we".split(" ").forEach(function (w) { STOP[w] = 1; });
+  function tk(t) { return t.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff\u0d80-\u0dff]+/g, " ").trim().split(" ").filter(function (w) { return w.length >= 2 && !STOP[w]; }); }
+  function ed(a, b) { var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j; for (i = 1; i <= a.length; i++) { var c = [i]; for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; }
+  function tm(q, w) { if (q === w) return 3; if (M[q] !== undefined && M[q] === M[w]) return 2.5; if (q.length >= 3 && w.indexOf(q) === 0) return 2; if (w.length >= 4 && q.indexOf(w) === 0) return 1.8; if (q.length >= 5 && Math.abs(q.length - w.length) <= 1 && ed(q, w) <= 1) return 1.5; return 0; }
+  function score(qt, words) { var tot = 0, hit = 0; qt.forEach(function (q) { var b = 0; for (var i = 0; i < words.length; i++) { var v = tm(q, words[i]); if (v > b) b = v; if (b === 3) break; } if (b) { hit++; tot += b; } }); return hit >= Math.max(1, Math.ceil(qt.length / 2)) ? tot + hit : 0; }
+  var SN = { bio: "biology", chem: "chemistry", phy: "physics", maths: "combined maths", ict: "ict git", gen: "general" }, SLB = { bio: "Biology", chem: "Chemistry", phy: "Physics", maths: "Combined Maths", ict: "ICT", gen: "General" };
+  var doubts = [], ridx = null;
+  function buildIdx() { ridx = []; if (typeof RES === "undefined") return; RES.forEach(function (s) { s.groups.forEach(function (g) { g.items.forEach(function (it) { ridx.push({ s: s, g: g, it: it, w: tk([it.n.en, g.t.en, SN[s.id] || ""].join(" ")) }); }); }); }); }
+  function img(box, f) { var im = mk2("img"); im.src = f; im.loading = "lazy"; im.addEventListener("click", function () { document.getElementById("lbimg").src = f; document.getElementById("lb").hidden = false; }); box.appendChild(im); }
+  function dcard(d) {
+    var c = mk2("article", "ad"); c.style.setProperty("--cc", "#7c3aed");
+    var top = mk2("div", "top"); top.appendChild(mk2("span", "tag", SL[d.subject] || d.subject || "Doubt")); if (d.date) top.appendChild(mk2("span", "when", d.date)); c.appendChild(top);
+    c.appendChild(mk2("h3", "", "\u2753 " + d.q)); c.appendChild(mk2("p", "desc", d.a || ""));
+    var ims = !d.img ? [] : (Array.isArray(d.img) ? d.img : [d.img]);
+    if (ims.length) { var box = mk2("div", "imgs" + (ims.length === 1 ? " one" : "")); ims.forEach(function (f) { img(box, f); }); c.appendChild(box); }
+    if (/^https:\/\//.test(d.link || "")) { var f2 = mk2("div", "foot"), l = mk2("a", "lnk", "More \u2197"); l.href = d.link; l.target = "_blank"; l.rel = "noopener"; f2.appendChild(l); c.appendChild(f2); }
+    return c;
+  }
+  function waLink() { var q = qEl.value.trim(), sj = SL[sel.value] || ""; var t = "Hi, I have a doubt.\n" + (sel.value !== "any" ? "Subject: " + sj + "\n" : "") + "Doubt: " + (q || "(type your doubt here)") + "\n\n(Sent from SMART EDUCATION HUB website)"; wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
+  function find() {
+    waLink(); res.textContent = ""; var q = qEl.value.trim(); if (q.length < 3) return;
+    var qt = tk(q), sj = sel.value; if (!qt.length) return;
+    var dm = doubts.map(function (d) { return [score(qt, tk(d.q + " " + (d.a || "") + " " + (SL[d.subject] || ""))), d]; }).filter(function (x) { return x[0] && (sj === "any" || x[1].subject === sj); }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
+    if (!ridx) buildIdx();
+    var rm = ridx.map(function (e) { return [score(qt, e.w), e]; }).filter(function (x) { return x[0] && (sj === "any" || sj === "other" || x[1].s.id === sj) && (typeof vis !== "function" || vis(x[1].it)); }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8);
+    if (dm.length) { res.appendChild(mk2("h2", "", "\u2705 Answered doubts")); var l1 = mk2("div", "adlist"); dm.forEach(function (x) { l1.appendChild(dcard(x[1])); }); res.appendChild(l1); }
+    if (rm.length) {
+      res.appendChild(mk2("h2", "", "\uD83D\uDCDA Resources that may help")); var box = mk2("div", "group in"), items = mk2("div", "items"); box.setAttribute("data-cat", "paper");
+      rm.forEach(function (x) { var e = x[1], it = e.it, a = mk2("div", "item"); a.appendChild(mk2("span", "ico", it.k === "folder" ? "\uD83D\uDCC1" : "\uD83D\uDCC4"));
+        var t = mk2("span", "txt"), nm = mk2("span", "nm", it.n.en); if (it.m) nm.appendChild(mk2("span", "badge", it.m)); t.appendChild(nm); t.appendChild(mk2("span", "note", SLB[e.s.id] + " \u00b7 " + e.g.t.en)); a.appendChild(t);
+        var op = mk2("a", "open", "Open \u2197"); op.href = it.u; op.target = "_blank"; op.rel = "noopener"; a.appendChild(op); items.appendChild(a); });
+      box.appendChild(items); res.appendChild(box);
+    }
+    if (!dm.length) { var c = mk2("div", "ad"); c.style.setProperty("--cc", "#16a34a"); c.appendChild(mk2("h3", "", dm.length || rm.length ? "Still not clear?" : "No answer found yet")); c.appendChild(mk2("p", "desc", "Send your doubt to the teacher on WhatsApp. Once answered, it may appear here for other students.")); var ff = mk2("div", "foot"), w2 = mk2("a", "wa", "\uD83D\uDCF2 Send to teacher on WhatsApp"); w2.href = wa.href; w2.target = "_blank"; w2.rel = "noopener"; ff.appendChild(w2); c.appendChild(ff); res.appendChild(c); }
+  }
+  var subF = "any", shown = 0;
+  function renderList(reset) {
+    if (reset) { dl.textContent = ""; shown = 0; }
+    var items = doubts.filter(function (d) { return subF === "any" || d.subject === subF; }), next = items.slice(shown, shown + PAGE_SIZE);
+    next.forEach(function (d) { dl.appendChild(dcard(d)); }); shown += next.length; more.hidden = shown >= items.length;
+    st.textContent = items.length ? "" : "No answered doubts yet.";
+  }
+  function buildFil() {
+    fil.textContent = ""; var have = {}; doubts.forEach(function (d) { have[d.subject] = 1; }); var keys = Object.keys(have); if (keys.length < 2) return;
+    ["any"].concat(keys).forEach(function (k) { var b = mk2("button", "chip", k === "any" ? "All" : (SL[k] || k)); b.type = "button"; b.setAttribute("aria-pressed", k === subF ? "true" : "false"); b.addEventListener("click", function () { subF = k; buildFil(); renderList(true); }); fil.appendChild(b); });
+  }
+  var timer; qEl.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(find, 250); waLink(); }); sel.addEventListener("change", find);
+  document.getElementById("dfind").addEventListener("click", find); more.addEventListener("click", function () { renderList(false); });
+  ["all", "en", "ta", "si"].forEach(function (c) { var b = document.getElementById("med-" + c); if (b) b.addEventListener("click", function () { setTimeout(find, 0); }); });
+  var lb = document.getElementById("lb"); if (lb) lb.addEventListener("click", function () { lb.hidden = true; });
+  var seed = []; try { seed = JSON.parse(document.getElementById("doubts-seed").textContent); } catch (e) {}
+  function init(list) { doubts = list; buildFil(); renderList(true); }
+  waLink(); fetch("doubts.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(init).catch(function () { init(seed); });
+})();
+</script>
+<script src="assets/js/site-ui.js" defer></script>
+</body>
+</html>
