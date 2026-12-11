@@ -162,20 +162,70 @@
       if (NEWMAP && NEWMAP[a.href] && nm && !$(".badge.new", nm)) { var nb = d.createElement("span"); nb.className = "badge new"; nb.textContent = "New"; nm.appendChild(nb); }
     });
   }
+  /* ---------- share: link to this site (not the Drive link) ---------- */
+  function resId(u) {
+    var m = /\/(?:folders|d)\/([\w-]+)/.exec(u || "") || /whatsapp\.com\/channel\/[\w-]+\/([\w-]+)/.exec(u || "");
+    return m ? m[1] : "";
+  }
+  function shareUrl(info) {
+    var id = resId(info.u); if (!id) return info.u;
+    var sv = PAGE_SAVED ? saved()[info.u] : null;
+    if (PAGE_SAVED) {
+      /* saved page: go to the page the item was saved from; old entries fall back to home search */
+      if (sv && sv.p) return location.origin + sv.p + "#r=" + id;
+      return location.origin + "/index.html#r=" + id + "&q=" + encodeURIComponent(info.n);
+    }
+    return location.origin + location.pathname + location.search + "#r=" + id;
+  }
   function onShareClick(e) {
     var b = e.target.closest && e.target.closest(".sh"); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var info = itemInfo(b.closest(".item")); if (!info) return;
+    var link = shareUrl(info);
     var title = info.n + " | SMART EDUCATION HUB", text = info.n + " - free A/L resource from SMART EDUCATION HUB";
     var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
-    if (navigator.share && coarse) { navigator.share({ title: title, text: text, url: info.u }).catch(function () {}); return; }
-    window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + info.u), "_blank", "noopener");
+    if (navigator.share && coarse) { navigator.share({ title: title, text: text, url: link }).catch(function () {}); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + link), "_blank", "noopener");
+  }
+
+  /* ---------- open a shared link: find the resource on the page, scroll to it and highlight it ---------- */
+  function initDeepLink() {
+    var m = /[#&]r=([\w-]+)/.exec(location.hash); if (!m) return;
+    var id = m[1], qm = /[#&]q=([^&]*)/.exec(location.hash), tries = 0, medReset = false, searched = false, done = false;
+    var st = d.createElement("style");
+    st.textContent = "@keyframes sehHl{0%,60%{box-shadow:0 0 0 3px var(--accent,#2563eb),0 0 24px var(--accent,#2563eb)}100%{box-shadow:0 0 0 0 transparent}}.item.seh-hl{animation:sehHl 4s ease-out 1;border-color:var(--accent,#2563eb)!important}";
+    d.head.appendChild(st);
+    function find() {
+      var l = $$(".item a.open"); for (var i = 0; i < l.length; i++) if (resId(l[i].href) === id) return l[i].closest(".item");
+      return null;
+    }
+    function show(it) {
+      done = true;
+      for (var g = it.closest(".group"); g; g = g.parentElement && g.parentElement.closest(".group")) g.classList.remove("col", "fhide");
+      var ov = it.closest("#sov"); /* inside the search overlay: keep it open */
+      it.classList.remove("fhide"); it.scrollIntoView({ block: "center", behavior: "smooth" });
+      it.classList.add("seh-hl"); setTimeout(function () { it.classList.remove("seh-hl"); }, 4500);
+    }
+    function step() {
+      if (done) return;
+      var it = find(); if (it) { show(it); return; }
+      tries++;
+      if (tries === 12 && !medReset) { /* maybe hidden by the medium filter */
+        var all = d.getElementById("med-all"); if (all && all.getAttribute("aria-pressed") !== "true") { medReset = true; all.click(); }
+      }
+      if (tries === 20 && !searched && qm && d.getElementById("sopen") && d.getElementById("q")) { /* home page: use the search overlay */
+        searched = true; d.getElementById("sopen").click();
+        setTimeout(function () { var q = d.getElementById("q"); q.value = decodeURIComponent(qm[1]); q.dispatchEvent(new Event("input", { bubbles: true })); }, 100);
+      }
+      if (tries < 60) setTimeout(step, 250);
+    }
+    step();
   }
   function onBookmarkClick(e) {
     var b = e.target.closest && e.target.closest(".bm"); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var it = b.closest(".item"), info = itemInfo(it); if (!info) return;
-    var s = saved(); if (s[info.u]) delete s[info.u]; else s[info.u] = { n: info.n, note: info.note, m: info.m, f: info.f, t: Date.now() };
+    var s = saved(); if (s[info.u]) delete s[info.u]; else s[info.u] = { n: info.n, note: info.note, m: info.m, f: info.f, t: Date.now(), p: PAGE_SAVED ? (s[info.u] && s[info.u].p) : location.pathname + location.search };
     putSaved(s); decorateItems(d); if (PAGE_SAVED) renderSaved(); applyFilter();
   }
 
@@ -286,7 +336,7 @@
   }
   function init() {
     initHeader(); initIcons(); initSubjects();
-    d.addEventListener("click", onBookmarkClick, true); d.addEventListener("click", onShareClick, true); loadNew(); initPwa();
+    d.addEventListener("click", onBookmarkClick, true); d.addEventListener("click", onShareClick, true); loadNew(); initPwa(); initDeepLink();
     var lb = $("#lib"); if (lb) { buildFilter(); watch(lb, function () { decorateItems(lb); refreshYears(); applyFilter(); }); }
     var rs = $("#results"); if (rs) watch(rs, function () { decorateItems(rs); });
     if (PAGE_SAVED) { renderSaved(); var c = $("#savedClear"); if (c) c.addEventListener("click", function () { if (confirm("Remove all saved resources?")) { putSaved({}); decorateItems(d); renderSaved(); } }); }
