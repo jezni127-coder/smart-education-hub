@@ -1,5 +1,5 @@
 /* SMART EDUCATION HUB service worker: offline support + fast repeat visits */
-const VERSION = "seh-v3";
+const VERSION = "seh-v4";
 const PRECACHE = [
   "index.html",
   "subject.html",
