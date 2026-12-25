@@ -824,7 +824,7 @@ Organic · 300 conversions|EN|f|1lvpccXaaVhRy0GzFlNRq1_pyKNtrvTFp`);
   }
   var EQ = [["paper","ppr","pprs","pp","exam"],["note","tute","tutorial","handwritten"],["mcq","objective"],["essay","eq","seq","structured"],["pesuru","pesaru","classified"],["chem","chemistry","chemical"],["phy","physic"],["bio"],["math","mathematic","combined","cm"],["ict","git","computer"],["marking","scheme","answer","key"],["practical","prac","lab"],["book","resource","reference","guide"],["mora","moratuwa"],["tamil","ta","tm"],["english","en","em"],["sinhala","si","sm"],["review","revision","recap"],["model","final"],["unit","chapter"]];
   var STOP = { medium: 1, the: 1, of: 1, for: 1, and: 1, a: 1, in: 1, to: 1, me: 1, show: 1 };
-  function nrm(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean); }
+  function nrm(t) { return t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim().split(" ").filter(Boolean); }
   function st(w) { return w.length > 3 ? w.replace(/(es|s)$/, "") : w; }
   function lev(a, b) { var m = a.length, n = b.length, d = [], i, j; for (i = 0; i <= m; i++) d[i] = [i]; for (j = 1; j <= n; j++) d[0][j] = j;
     for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[m][n]; }
@@ -833,6 +833,13 @@ Organic · 300 conversions|EN|f|1lvpccXaaVhRy0GzFlNRq1_pyKNtrvTFp`);
     if (t === x) s = 3; else if (x.length >= 3 && t.length >= 3 && (t.indexOf(x) === 0 || x.indexOf(t) === 0)) s = 2; else if (x.length >= 4 && lev(x, t) <= (x.length >= 7 ? 2 : 1)) s = 1.5;
     if (s > best) best = s; }); }); return best; }
   function sname(s) { return I18N.en[s.nameKey] || (s.name && s.name.en) || s.id; }
+  function reqBtn(q) {
+    var a = mk("a", "btn small", "Request a resource on WhatsApp");
+    a.href = "https://wa.me/94766917337?text=" + encodeURIComponent("Resource request: " + (q || document.title.split("|")[0].trim()) + "\nMedium: ");
+    a.target = "_blank"; a.rel = "noopener";
+    a.style.cssText = "display:table;margin:16px auto;background:#25d366;color:#04210f;border-color:#25d366";
+    return a;
+  }
   function runSearch(q) {
     var res = document.getElementById("results"); if (!res) return;
     var qt = nrm(q || "").filter(function (w) { return !STOP[w]; }); res.textContent = "";
@@ -840,7 +847,7 @@ Organic · 300 conversions|EN|f|1lvpccXaaVhRy0GzFlNRq1_pyKNtrvTFp`);
     var qa = qt.map(function (w) { return alts(st(w)); }), hits = [], weak = [];
     RES.forEach(function (s) { s.groups.forEach(function (g) { g.items.forEach(function (it) {
       if (!vis(it)) return;
-      if (!it._t) { var mt = (it.m || "").toLowerCase().split("\u00b7").map(function (c) { return { ta: "tamil", en: "english", si: "sinhala" }[c] || ""; }).join(" ");
+      if (!it._t) { var mt = (it.m || "").toLowerCase().split("\u00b7").map(function (c) { return { ta: "tamil தமிழ்", en: "english", si: "sinhala සිංහල" }[c] || ""; }).join(" ");
         it._t = nrm(it.n.en + " " + g.t.en + " " + sname(s) + " " + s.id + " " + mt).map(st); }
       var sc = 0, miss = 0; qa.forEach(function (a) { var m = tokScore(a, it._t); if (m) sc += m; else miss++; });
       if (sc > 0) (miss === 0 ? hits : weak).push({ it: it, s: s, g: g, sc: sc });
@@ -857,7 +864,7 @@ Organic · 300 conversions|EN|f|1lvpccXaaVhRy0GzFlNRq1_pyKNtrvTFp`);
       var txt = mk("span", "txt"), nm = mk("span", "nm", it.n.en); if (it.m) nm.appendChild(mk("span", "badge", it.m)); txt.appendChild(nm);
       txt.appendChild(mk("span", "note", sname(h.s) + " \u00b7 " + h.g.t.en)); a.appendChild(txt);
       var op = mk("a", "open", T.open + " \u2197"); op.href = it.u; op.target = "_blank"; op.rel = "noopener"; a.appendChild(op); list.appendChild(a); });
-    box.appendChild(list); res.appendChild(box);
+    box.appendChild(list); res.appendChild(box); res.appendChild(reqBtn(q.trim()));
   }
   (function () { var qe = document.getElementById("q"); if (qe) qe.addEventListener("input", function () { runSearch(qe.value); }); })();
 
@@ -1146,6 +1153,7 @@ Pure Maths paper||f|11Q5E6NYAR4tpykCqf_Ua5qZ6HSV5VYRT`);
       }
     });
     if (!root.querySelector(".group")) root.appendChild(mk("p", "soon", "No resources in this medium yet. Try another medium."));
+    root.appendChild(reqBtn(""));
     applyFilter();
   }
   Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
