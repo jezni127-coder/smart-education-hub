@@ -255,7 +255,8 @@ footer{border-top:1px solid rgba(103,158,224,.24)!important;background:rgba(3,11
     try { var d = await readJson("resources.json", []); await writeJson("resources.json", d.data.filter(function (x) { return x.id !== r.id; }), d.sha, "Remove resource"); say("rdmsg", "Deleted. Website updates in about a minute.", true); showRes(); } catch (e) { say("rdmsg", e.message, false); }
   }
   $("radd").addEventListener("click", async function () {
-    var lines = $("rl").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean), g = $("rg").value.trim() || "New resources";
+    var lines = $("rl").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean), g = $("rg").value.replace(/[`*_~]/g, "").trim() || "New resources";
+    if (lines.some(function (l) { return !l.replace(/https?:\/\/\S+/, "").replace(/[|\s\u2013\u2014:-]/g, ""); })) return say("rmsg", "Give every link a name: Name | Drive link", false);
     if (!lines.length) return say("rmsg", "Add at least one line.", false);
     var btn = this; btn.disabled = true; say("rmsg", "Adding…", true);
     try {
