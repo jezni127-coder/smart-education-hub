@@ -114,3 +114,26 @@
     if (!localStorage.getItem("dos-uv")) { localStorage.setItem("dos-uv", "1"); hit("uv"); }
   })();
 })();
+
+/* snow effect - to remove it, delete this block */
+(function () {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.createElement("canvas"), x = c.getContext("2d"), W, H, F = [];
+  c.id = "snow"; c.setAttribute("aria-hidden", "true");
+  c.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+  document.body.appendChild(c);
+  function size() { W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+  function flake(y) { return { x: Math.random() * W, y: y, r: 1 + Math.random() * 2.2, v: 0.4 + Math.random() * 0.9, p: Math.random() * 6 }; }
+  size(); window.addEventListener("resize", size);
+  for (var i = 0, n = W < 600 ? 40 : 90; i < n; i++) F.push(flake(Math.random() * H));
+  (function draw() {
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = document.documentElement.getAttribute("data-theme") === "light" ? "rgba(96,150,200,.6)" : "rgba(255,255,255,.75)";
+    F.forEach(function (f, i) {
+      f.y += f.v; f.p += 0.02; f.x += Math.sin(f.p) * 0.4;
+      if (f.y > H + 5) F[i] = flake(-5);
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.3); x.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
