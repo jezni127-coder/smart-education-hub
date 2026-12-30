@@ -865,6 +865,7 @@ fetch("resources.json?t="+Date.now()).then(function(r){return r.ok?r.json():[]})
   s.textContent=(x.n&&x.n!=="Resource"?x.n:x.g);m.textContent=(SJ[x.s]||x.s)+(x.m?" · "+x.m:"")+" · "+new Date(x.date+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});a.appendChild(s);a.appendChild(m);box.appendChild(a);});
  document.getElementById("hnew").hidden=false;}).catch(function(){});
 })();</script>
+<script src="assets/js/newyear.js" defer></script>
 <script src="assets/js/site-ui.js" defer></script>
 </body>
 </html>
