@@ -1,5 +1,5 @@
 /* SMART EDUCATION HUB service worker: offline support + fast repeat visits */
-const VERSION = "seh-v7";
+const VERSION = "seh-v8";
 const PRECACHE = [
   "index.html",
   "subject.html",
@@ -47,6 +47,7 @@ const PRECACHE = [
   "assets/img/seh-logo-circle.png",
   "assets/js/core.js",
   "assets/js/fx.js",
+  "assets/js/newyear.js",
   "assets/js/site-ui.js",
   "assets/js/subjects.js",
   "assets/smart-education-hub-logo.png"
