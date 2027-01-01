@@ -105,7 +105,7 @@
   }
   (function () {
     try { if (localStorage.getItem("skipgc") === "t" || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !localStorage.getItem("dos-test"))) return; } catch (e) { return; }
-    var ns = "dos-" + (location.hostname.split(".")[0] + "-" + (location.pathname.split("/")[1] || "site")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    var ns = "dos-" + (location.hostname.split(".")[0] + "-" + (location.pathname.split("/").slice(1, -1)[0] || "site")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     function hit(k) { return fetch("https://abacus.jasoncameron.dev/hit/" + ns + "/" + k).then(function (r) { if (!r.ok) throw 0; }).catch(function () { return fetch("https://api.counterapi.dev/v1/" + ns + "/" + k + "/up").catch(function () {}); }); }
     var pg = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index"; if (pg === "index") pg = "home";
     var d = new Date(), ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
@@ -115,8 +115,10 @@
   })();
 })();
 
-/* snow effect - to remove it, delete this block */
+/* snow effect - temporarily OFF. To turn it on again, set SNOW_ON = true (and bump VERSION in sw.js). */
 (function () {
+  var SNOW_ON = false;
+  if (!SNOW_ON) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var c = document.createElement("canvas"), x = c.getContext("2d"), W, H, F = [];
   c.id = "snow"; c.setAttribute("aria-hidden", "true");
