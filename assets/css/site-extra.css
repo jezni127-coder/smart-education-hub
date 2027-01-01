@@ -311,3 +311,7 @@ html[data-theme="dark"] .badge[data-m="en"]{color:#7ab0ff!important;border-color
 html[data-theme="dark"] .badge[data-m="ta"]{color:#fbbf24!important;border-color:#fbbf24!important}
 html[data-theme="dark"] .badge[data-m="si"]{color:#34d399!important;border-color:#34d399!important}
 html[data-theme="dark"] a[href="doubts.html"] .code{color:#a78bfa!important}
+
+/* Ads button - highlighted so visitors notice it */
+html body .subnav a[href="ads.html"],html body .subnav a[href="ads.html"][aria-current]{background:#ffc94a!important;color:#1a1200!important;border-color:#ffc94a!important;font-weight:800}
+html body .subnav a[href="ads.html"][aria-current]{box-shadow:0 0 0 2px #1a1200 inset}
