@@ -293,7 +293,7 @@ footer{border-top:1px solid rgba(103,158,224,.24)!important;background:rgba(3,11
   });
 
   // ---------- visitors (same counter the website pages use) ----------
-  var NS = "dos-" + (location.hostname.split(".")[0] + "-" + (location.pathname.split("/")[1] || "site")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  var NS = "dos-" + (location.hostname.split(".")[0] + "-" + (location.pathname.split("/").slice(1, -1)[0] || "site")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   async function one(u, field) { try { var r = await fetch(u); if (r.ok) { var j = await r.json(); return Number(j[field]) || 0; } if (r.status === 404 || r.status === 400) return 0; } catch (e) {} return null; }
   async function cget(key) {
     var v = await Promise.all([one("https://abacus.jasoncameron.dev/get/" + NS + "/" + key, "value"), one("https://api.counterapi.dev/v1/" + NS + "/" + key + "/", "count")]);
