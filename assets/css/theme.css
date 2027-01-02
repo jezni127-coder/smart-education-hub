@@ -66,3 +66,16 @@ html[data-theme="light"] .sov .sbar #sclose:hover{background:#fde4e4!important;b
 /* hero text that was forced light */
 html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4{color:#0b1b34}
 html[data-theme="light"] .lede,html[data-theme="light"] .intro{color:#4a5f7e!important}
+
+/* Mobile: posters and details must always show in full (no cropping, no cut-off text) */
+.adlist,.unlist,#unlist{grid-template-columns:minmax(0,1fr)}
+.ad,.un,.hnew a{min-width:0;max-width:100%}
+.ad h3,.ad .desc,.ad .meta,.ad .phone,.un h3,.un p,.upbar .txt{overflow-wrap:anywhere}
+.ad .foot{min-width:0}
+.ad .imgs img,.ad .imgs.one img,.un img,.un .unimgs img,.un .unimgs.one img{width:100%;height:auto;max-height:none;object-fit:contain}
+.ad .imgs,.un .unimgs{align-items:start}
+@media (max-width:600px){
+  .ad .imgs,.un .unimgs{grid-template-columns:minmax(0,1fr)}
+  .upbar .txt,.hnew a span{white-space:normal;overflow:visible;text-overflow:clip}
+  .hnew small{white-space:normal}
+}
