@@ -76,6 +76,7 @@ html[data-theme="light"] .lede,html[data-theme="light"] .intro{color:#4a5f7e!imp
 .ad .imgs,.un .unimgs{align-items:start}
 @media (max-width:600px){
   .ad .imgs,.un .unimgs{grid-template-columns:minmax(0,1fr)}
-  .upbar .txt,.hnew a span{white-space:normal;overflow:visible;text-overflow:clip}
-  .hnew small{white-space:normal}
 }
+/* Home page: keep update posters small; tap to open full */
+body:not([data-page="ads"]) #unlist .un img{max-height:240px}
+html[data-theme="light"] .upbar .txt{color:#0b1b34}
